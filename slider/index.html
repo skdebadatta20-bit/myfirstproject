@@ -1,0 +1,84 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body{
+height: 100vh;
+display: grid;
+justify-content: center;
+align-content: center;
+}
+main {
+position: relative;
+height: max-content;
+width: max-content;
+height: 300px;
+width: 300px;
+}
+main div {
+height: 100%;
+width: 100%;
+box-shadow: 0px 0px 5px black;
+border-radius: 20px;
+padding: 20px;
+box-sizing: border-box;
+color: white;
+position: absolute;
+left: 0px;
+transition: all 2s linear;
+top: 0px;
+}
+.box1 {
+background-color: rgb(2, 44, 82);
+}
+.box2 {
+background-color: rgb(2, 88, 56);
+}
+.box3{
+background-color: rgb(91, 29, 2);
+
+}
+
+.box4{
+background-color: rgb(91, 85, 2);
+}
+main:hover .box1{
+left: -300px;
+}
+main:hover .box2{
+left: 300px;
+}
+main:hover .box3{
+top: -150px;
+}
+main:hover .box4{
+top: 150px;
+}
+</style>
+</head>
+<body>
+<main>A
+<div class="box1">
+Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quas minus cupiditate magni eius quod expedita at
+praesentium dolorem amet aliquid. Deserunt quae numquam voluptas sequi vel temporibus nihil alias laudantium
+neque, amet eligendi doloribus, porro assumenda ducimus distinctio mollitia atque.
+</div>
+<div class="box2">
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, inventore! Hic vitae autem voluptatibus
+exercitationem, id consectetur iure deserunt reprehenderit modi facere maxime reiciendis architecto, alias
+ab nobis corporis iste.
+</div>
+<div class="box3">
+Lorem ipsum, dolor sit amet consectetur adipisicing elit. Corporis doloribus nesciunt, ipsam illo aliquam at
+explicabo, voluptates dolorem repellendus possimus error! Quas sequi quisquam architecto est optio aliquid
+in quo!
+</div>
+<div class="box4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, odit nisi. Laudantium magnam
+sunt eligendi repellendus beatae accusamus inventore nihil ad culpa ex deserunt ut neque consequatur, atque
+dignissimos reprehenderit reiciendis eveniet esse? Perferendis itaque rem nihil dolor iure voluptatem .< /div>
+</main>
+</body>
+</html>

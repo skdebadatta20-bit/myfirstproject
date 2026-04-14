@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXA Search</title>
+    <style>
+        :root {
+            --bg: #050b13;
+            --panel: rgba(8, 16, 32, 0.92);
+            --text: #d8f7ff;
+            --muted: #7aa3d2;
+            --accent: #64ffda;
+            --accent-2: #82cfff;
+            --border: rgba(100, 255, 218, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'SF Mono', 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top left, rgba(100,255,218,0.16), transparent 18%),
+                        radial-gradient(circle at bottom right, rgba(130,207,255,0.12), transparent 20%),
+                        linear-gradient(180deg, #05101f 0%, #02060d 100%);
+            color: var(--text);
+        }
+
+        .page {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 100vh;
+            gap: 24px;
+            padding: 28px;
+        }
+
+        .sidebar {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 26px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            box-shadow: 0 30px 75px rgba(0, 0, 0, 0.25);
+        }
+
+        .sidebar h2 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+        }
+
+        .nav-links {
+            display: grid;
+            gap: 14px;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text);
+            background: rgba(255,255,255,0.04);
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            transform: translateX(4px);
+            background: rgba(100,255,218,0.08);
+        }
+
+        .nav-links a span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status-box {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(100,255,218,0.18);
+            border-radius: 18px;
+            padding: 18px;
+            line-height: 1.7;
+        }
+
+        .status-box strong {
+            color: var(--accent);
+        }
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 32px 36px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 28px;
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: 48px;
+            letter-spacing: -0.06em;
+            color: #ffffff;
+        }
+
+        .hero-title .accent {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            max-width: 720px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .search-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(100,255,218,0.14);
+            border-radius: 28px;
+            padding: 30px;
+            display: grid;
+            gap: 22px;
+        }
+
+        .search-form {
+            display: grid;
+            gap: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 58px;
+            padding: 0 22px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(100,255,218,0.2);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 16px;
+            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+        }
+
+        .search-input::placeholder {
+            color: rgba(216,247,255,0.65);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(100,255,218,0.12);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .search-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .search-button,
+        .secondary-button {
+            border: none;
+            border-radius: 999px;
+            padding: 14px 24px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .search-button {
+            background: linear-gradient(135deg, #64ffda, #82cfff);
+            color: #020617;
+        }
+
+        .secondary-button {
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .search-button:hover,
+        .secondary-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .search-tips {
+            display: grid;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .search-tips code {
+            color: var(--accent);
+            background: rgba(100,255,218,0.08);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            padding: 10px 20px;
+        }
+
+        .footer a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        @media (max-width: 860px) {
+            .page {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                gap: 18px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .search-card {
+                padding: 24px;
+            }
+
+            .sidebar {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <aside class="sidebar">
+            <h2>NEXA HUB</h2>
+            <div class="nav-links">
+                <a href="#"><span>Gmail</span><span>→</span></a>
+                <a href="#"><span>Images</span><span>→</span></a>
+                <a href="#"><span>Apps</span><span>→</span></a>
+                <a href="#"><span>Settings</span><span>→</span></a>
+                <a href="#"><span>Security</span><span>→</span></a>
+            </div>
+            <div class="status-box">
+                <strong>System:</strong> NEXA search firewall active
+                <br>
+                <strong>Mode:</strong> HACKER TERMINAL
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="hero">
+                <h1 class="hero-title">NEXA <span class="accent">SEARCH</span></h1>
+                <p class="hero-subtitle">Sab kuch search karo — is hacker-style homepage se direct query bhejo aur results jaldi dekho. NEXA apka digital console hai.</p>
+            </section>
+
+            <section class="search-card">
+                <form class="search-form" action="https://www.google.com/search" method="GET" target="_blank">
+                    <input class="search-input" name="q" type="search" placeholder="Enter command or search query..." autocomplete="off">
+                    <div class="search-actions">
+                        <button class="search-button" type="submit">Launch Search</button>
+                        <button class="secondary-button" type="button">Quick Scan</button>
+                    </div>
+                </form>
+                <div class="search-tips">
+                    <span><code>weather today</code> — mausam dekho</span>
+                    <span><code>HTML tutorial</code> — seekhne ke liye</span>
+                    <span><code>world news</code> — aaj ki khabrein</span>
+                    <span><code>top movies 2026</code> — trending movies</span>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <div>United States</div>
+                <div>
+                    <a href="#">About</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Help</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

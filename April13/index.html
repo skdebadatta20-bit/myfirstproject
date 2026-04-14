@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+        }
+
+        .box {
+            background-color: darkslategray;
+            height: 100px;
+            width: 100px;
+            position: absolute;
+
+        }
+
+        .box1{
+            left: 0px;
+            top: 0px;
+            animation: box1 5s linear infinite alternate;
+            
+        }
+
+        .box2{
+            right: 0px;
+            top: 0px;
+            animation: box2 5s linear infinite alternate;
+        }
+
+        .box3{
+            right: 0px;
+            bottom: 0px;
+            animation: box3 5s linear infinite alternate;
+
+        }
+
+        .box4{
+            left: 0px;
+            bottom: 0px;
+            animation: box4 5s linear infinite alternate;
+        }
+
+
+                @keyframes box1{
+            50% {
+                left: calc(100% - 100px);
+                top: calc(100vh - 100px);
+                background-color: aqua;
+            }
+        }
+
+                @keyframes box2{
+            50% {
+                right: calc(100% - 100px);
+                top: calc(100vh - 100px);
+                background-color: aqua;
+            }
+        }
+
+                @keyframes box3{
+            50% {
+                right: calc(100% - 100px);
+                bottom: calc(100vh - 100px);
+                background-color: aqua;
+            }
+        }
+
+                @keyframes box4{
+            50% {
+                left: calc(100% - 100px);
+                bottom: calc(100vh - 100px);
+                background-color: aqua;
+            }
+        }
+
+
+
+    </style>
+</head>
+
+<body>
+    <div class="box box1"></div>
+    <div class="box box2"></div>
+    <div class="box box3"></div>
+    <div class="box box4"></div>
+</body>
+
+</html>

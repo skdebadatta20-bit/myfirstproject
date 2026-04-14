@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            height: 100vh;
+            display: flex;
+            justify-items: center;
+            align-items: center;
+        }
+        main{
+            height: 300px;
+            width: 300px;
+            transform-style: preserve-3d;
+            transform: rotatex(0deg) rotatey(0deg) rotatez(0deg);
+            transition: all 5s linear;
+        }
+        main:hover{
+            transform: rotatex(360deg) rotatey(360deg) rotatez(360deg);
+        }
+        main div{
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            border-radius: 10px;
+
+        }
+
+        .top{
+            background-color: rgb(21, 21, 202);
+            transform: rotatex(90deg) translatez(150px);
+        }
+         .bottom{
+            background-color: rgb(12, 119, 9);
+            transform: rotatex(90deg)  translatez(-150px);
+        } 
+         .left{
+            background-color: rgb(114, 116, 10);
+            transform: rotatey(90deg)  translatez(-150px);
+        }
+         .right{
+            background-color: rgb(124, 6, 46);
+            transform: rotatey(90deg)  translatez(150px);
+        }
+         .front{
+            background-color: rgb(1, 92, 77);
+            transform: rotatex(0deg)  translatez(-150px);
+        }
+         .back{
+            background-color: rgb(114, 57, 5);
+            transform: rotatex(0deg)  translatez(150px);
+        }
+        
+    </style>
+</head>
+<body>
+    <main>
+        <div class="top"></div>
+        <div class="bottom"></div>
+        <div class="left"></div>
+        <div class="right"></div>
+        <div class="front"></div>
+        <div class="back"></div>
+
+
+    </main>
+</body>
+</html>
